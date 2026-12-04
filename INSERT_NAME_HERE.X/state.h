@@ -40,6 +40,7 @@ struct stateStruct{
     char finished_canyon;
     char collected_sample;
     char all_tasks_finished;
+    char in_landing_area;
 };
 
 //contains custom flag states
@@ -82,6 +83,7 @@ struct stateStruct initializeState(void){
     state.finished_canyon = 0;
     state.num_canyon_tiles_finished = 0;
     state.all_tasks_finished = 0;
+    state.in_landing_area = 0;
     
     return state;
 }

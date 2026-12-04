@@ -38,14 +38,13 @@ void stateMachine(){
 
                 if(allQrdsBlack()){
                     if(state.finished_canyon == 0){
-                        initializeCanyonNavigation();
                         state.state_num = 10;
                     } else if (state.all_tasks_finished){
                         resetWheelsState();          // cancel the current forward move
-                        turn90DegreesBlocking(1);
-                        turn90DegreesBlocking(1);
-                        driveDistanceBlocking(50, SLOW_WHEEL_VELOCITY);
-                        state.state_num = 24;
+                        state.in_landing_area = 1;
+                        setLeftWheelVelocity(-SLOW_WHEEL_VELOCITY);
+                        setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
+                        state.state_num = 3;
                     }
                 }else{
                     initializeLineFollowing();
@@ -59,21 +58,14 @@ void stateMachine(){
                 blinkLED1(3);
                 driveDistanceBlocking(DIST_BEFORE_SAMPLE_COLLECTION, BASE_WHEEL_VELOCITY);
                 turn90DegreesBlocking(1);
-                setServoAngle(SMAPLE_COLLECT_SERVO_ANGLE);                         //ANGLE NEEDS ADJUSTING FOR BALL PICKUP
-                driveDistanceBlocking(DIST_TO_SAMLE_COLLECTION, BASE_WHEEL_VELOCITY);                //needs adjusting for distance to ball dispenser
+                setServoAngle(SAMPLE_COLLECT_SERVO_ANGLE);                         //ANGLE NEEDS ADJUSTING FOR BALL PICKUP
+                driveDistanceBlocking(DIST_TO_SAMPLE_COLLECTION, BASE_WHEEL_VELOCITY);                //needs adjusting for distance to ball dispenser
                 waitMsBlocking(1000);
-                setServoAngle(MAX_SERVO_ANGLE); //increase servo angle to keep ball in 
-                waitMsBlocking(1500); //wait for bouncing to settle before measuring color
-                if (ball_qrd_value <= BALL_COLOR_THRESHOLD){
-                    state.ball_white = 1;
-                    led_2_state = 0;
-                    led_1_state = 1;
-                }
-                else if ((ball_qrd_value > BALL_COLOR_THRESHOLD)){
-                    state.ball_white = 0;
-                    led_1_state = 0;
-                    led_2_state = 1;
-                }
+                setServoAngle(50); //increase servo angle to keep ball in 
+                waitMsBlocking(200);
+                setServoAngle(60);
+                waitMsBlocking(200);
+                setServoAngle(70);
                 resetWheelsState();
                 setLeftWheelVelocity(-SLOW_WHEEL_VELOCITY);
                 setRightWheelVelocity(-SLOW_WHEEL_VELOCITY);
@@ -120,59 +112,73 @@ void stateMachine(){
             
         case 3: 
             if(right_qrd_value > LOOSE_BLACK_THRESHOLD && center_qrd_value < WHITE_THRESHOLD && left_qrd_value > LOOSE_BLACK_THRESHOLD){
-                resetWheelsState();
-                initializeLineFollowing();
-                if (state.deposited_sample){
-                    state.all_tasks_finished = 1;
+                if (state.in_landing_area){
+                    driveDistanceBlocking(DIST_TO_SATELLITE, SLOW_WHEEL_VELOCITY);
+                    setServoAngle(MIN_SATELLITE_ANGLE);
+                    waitMsBlocking(200);
+                    state.state_num = 24;
+                }else{
+                    resetWheelsState();
+                    initializeLineFollowing();
+                    if (state.deposited_sample){
+                        state.all_tasks_finished = 1;
+                    }
+                    state.state_num = 0;
                 }
-                state.state_num = 0;
             }
             break;
             
         case 10: //Canyon Forward
-            if (noQrdsBlack()){
-                led_1_state = 1;
-                led_2_state = 1;
-                driveDistanceBlocking(DIST_AXLE_TO_QRDS + LINE_WIDTH, BASE_WHEEL_VELOCITY);
-                state.state_num = 2;
-                state.finished_canyon = 1;
-            }
+//            if (noQrdsBlack()){
+//                led_1_state = 1;
+//                led_2_state = 1;
+//                driveDistanceBlocking(DIST_AXLE_TO_QRDS + LINE_WIDTH, SLOW_WHEEL_VELOCITY);
+//                state.state_num = 2;
+//                state.finished_canyon = 1;
+//            }
             
-            if(state.num_canyon_tiles_finished >= 3){
+            if(state.num_canyon_tiles_finished >= 4){
                 setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
                 setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
+                state.finished_canyon = 1;
+                state.state_num = 30;
             }else{
-                state.num_canyon_tiles_finished++;
-
-                //right detects a wall, left doesnt
-                if (right_sharp_value > RIGHT_SHARP_THRESH_DIST && left_sharp_value < LEFT_SHARP_THRESH_DIST){
-                    turn90DegreesBlocking(0);
-
-                //right doesnt detect a wall, left does
-                } else if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST){
-                    turn90DegreesBlocking(1);
-                }
-
                 driveDistanceBlocking(TILE_WIDTH, CANYON_WHEEL_VELOCITY);
+                //no walls detected
+                if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value < LEFT_SHARP_THRESH_DIST){
+                    //no wall detected, do nothing
+                    
+                } else {
+                    //right detects a wall, left doesnt
+                    if (right_sharp_value > RIGHT_SHARP_THRESH_DIST && left_sharp_value < LEFT_SHARP_THRESH_DIST){
+                        turn90DegreesBlocking(0);
+
+                    //right doesnt detect a wall, left does
+                    } else if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST){
+                        turn90DegreesBlocking(1);
+                    }    
+                    
+                    state.num_canyon_tiles_finished++;
+                    
+                }
             }
             break;
             
         case 24: //Landing Zone
             ;
             static int best_servo_angle = 0;
-            static int highest_sensor_value = 0; //more IR light -> lower sensor value
-//            static int first_saturated_angle = 0;
-            static float servo_angle = 20;
+            static int highest_sensor_value = 0;
+            static float servo_angle = 45;
             
-            if (servo_angle < MAX_SERVO_ANGLE+10){
+            if (servo_angle < MAX_SERVO_ANGLE){
                                 
                 setServoAngle((int)servo_angle);
-                waitMsBlocking(50);
+                waitMsBlocking(40);
                 
                 if(satellite_sensor_value > highest_sensor_value){
-//                    if (satellite_sensor_value > 3900 && first_saturated_angle == 0){
-//                        first_saturated_angle = servo_angle;
-//                    }
+                    if (satellite_sensor_value > 3900){
+                        led_2_state = 1;
+                    }
                     highest_sensor_value = satellite_sensor_value;
                     best_servo_angle = servo_angle;
                 }
@@ -182,10 +188,6 @@ void stateMachine(){
                 
             } else{
                 
-                //if the sensor was saturated, find midpoint of saturated values
-//                if(first_saturated_angle != 0){
-//                    best_servo_angle = (best_servo_angle + first_saturated_angle) / 2;
-//                }
                 setServoAngle(best_servo_angle);
                 waitMsBlocking(500); //allow servo time to reach best_servo_angle
                 laser_state = 1;
@@ -197,11 +199,8 @@ void stateMachine(){
             //Do nothing
             break;
             
-        case 30: // BALL COLLECT BACK TO LINE FOLLOWING
-//            if (center_qrd_value > WHITE_THRESHOLD){
-//                driveDistanceBlocking(-10);
-//            }else 
-            if (noQrdsBlack()){
+        case 30: // BACK TO LINE FOLLOWING FROM PERDENDICULAR
+            if (twoQrdsWhite()){
                 driveDistanceBlocking(DIST_AXLE_TO_QRDS+10, BASE_WHEEL_VELOCITY);
                 state.state_num = 2;
             }
@@ -223,7 +222,6 @@ int main(void) {
     T1CONbits.TCKPS = 0;
     TMR1 = 0;
     
-    
     //initialize a struct to hold the states of each custom flag
     flags = initializeFlags();
     
@@ -231,14 +229,30 @@ int main(void) {
     state = initializeState();
     
     state.state_num = 0;
+    state.finished_canyon = 1;
+    state.all_tasks_finished = 1;
+    state.collected_sample = 1;
+    state.deposited_sample = 1;
+    state.in_landing_area = 1;
     
     initializeLineFollowing();
-     
+    
     while(1){ 
-       if (state.state_num != 0){
+        if (state.state_num != 0){
            updateWheelVelocity();
-       }
-       stateMachine();
+        }
+        stateMachine();
+        
+//        if (ball_qrd_value <= BALL_COLOR_THRESHOLD){
+//            state.ball_white = 1;
+//            led_2_state = 0;
+//            led_1_state = 1;
+//        }
+//        else if ((ball_qrd_value > BALL_COLOR_THRESHOLD)){
+//            state.ball_white = 0;
+//            led_1_state = 0;
+//            led_2_state = 1;
+//        }
     }
     return 0;
 }

@@ -213,13 +213,16 @@ char allQrdsWhite(void){
 }
 
 char noQrdsBlack(){
-    return (left_qrd_value < BLACK_THRESHOLD && center_qrd_value < BLACK_THRESHOLD && right_qrd_value < BLACK_THRESHOLD);
+    return (left_qrd_value < LOOSE_BLACK_THRESHOLD && center_qrd_value < LOOSE_BLACK_THRESHOLD && right_qrd_value < LOOSE_BLACK_THRESHOLD);
 }
 
 char allQrdsBlack(void){
     return (left_qrd_value > BLACK_THRESHOLD && center_qrd_value > BLACK_THRESHOLD && right_qrd_value > BLACK_THRESHOLD);
 }
 
+char twoQrdsWhite(){
+    return ((left_qrd_value < WHITE_THRESHOLD) + (center_qrd_value < WHITE_THRESHOLD) + (right_qrd_value < WHITE_THRESHOLD) >=2 );
+}
 int getCorrectionFactor(void){
     //calculate signed error: a value between ... that describes how far from the line we are 
     float e_p = ((int)right_qrd_value - (int)left_qrd_value);
@@ -432,7 +435,7 @@ void driveDistanceBlocking(int dist_mm, float vel){
 }
 
 void turn90DegreesBlocking(int turn_left){
-    int dist_mm = (int)(0.25*PI*ROBOT_WIDTH_MM) + 5; //calculates num_steps to travel 1/4 circumference of a circle with diam = ROBOT_WIDTH
+    int dist_mm = (int)(0.25*PI*ROBOT_WIDTH_MM) + 10; //calculates num_steps to travel 1/4 circumference of a circle with diam = ROBOT_WIDTH
     if(turn_left){ //rotate wheels equally in opposing directions
         RotateLeftWheelDistance(-dist_mm);
         RotateRightWheelDistance(dist_mm); 
