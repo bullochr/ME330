@@ -59,13 +59,14 @@ void stateMachine(){
                 driveDistanceBlocking(DIST_BEFORE_SAMPLE_COLLECTION, BASE_WHEEL_VELOCITY);
                 turn90DegreesBlocking(1);
                 setServoAngle(SAMPLE_COLLECT_SERVO_ANGLE);                         //ANGLE NEEDS ADJUSTING FOR BALL PICKUP
-                driveDistanceBlocking(DIST_TO_SAMPLE_COLLECTION, BASE_WHEEL_VELOCITY);                //needs adjusting for distance to ball dispenser
+                driveDistanceBlocking(DIST_TO_SAMPLE_COLLECTION-20, BASE_WHEEL_VELOCITY);
+                driveDistanceBlocking(20, SLOW_WHEEL_VELOCITY);                //needs adjusting for distance to ball dispenser
                 waitMsBlocking(1000);
                 setServoAngle(50); //increase servo angle to keep ball in 
                 waitMsBlocking(200);
                 setServoAngle(60);
                 waitMsBlocking(200);
-                setServoAngle(70);
+                setServoAngle(80);
                 resetWheelsState();
                 setLeftWheelVelocity(-SLOW_WHEEL_VELOCITY);
                 setRightWheelVelocity(-SLOW_WHEEL_VELOCITY);
@@ -120,7 +121,7 @@ void stateMachine(){
                 }else{
                     resetWheelsState();
                     initializeLineFollowing();
-                    if (state.deposited_sample){
+                    if (state.deposited_sample && state.finished_canyon){
                         state.all_tasks_finished = 1;
                     }
                     state.state_num = 0;
@@ -141,7 +142,12 @@ void stateMachine(){
                 setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
                 setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
                 state.finished_canyon = 1;
-                state.state_num = 30;
+                if (twoQrdsWhite()){
+                    driveDistanceBlocking(5, SLOW_WHEEL_VELOCITY);
+                    setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
+                    setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
+                    state.state_num = 30;
+                }
             }else{
                 driveDistanceBlocking(TILE_WIDTH, CANYON_WHEEL_VELOCITY);
                 //no walls detected
@@ -188,7 +194,7 @@ void stateMachine(){
                 
             } else{
                 
-                setServoAngle(best_servo_angle);
+                setServoAngle(best_servo_angle+((MAX_SERVO_ANGLE-best_servo_angle)*.2));
                 waitMsBlocking(500); //allow servo time to reach best_servo_angle
                 laser_state = 1;
                 state.state_num = 25;
@@ -201,7 +207,7 @@ void stateMachine(){
             
         case 30: // BACK TO LINE FOLLOWING FROM PERDENDICULAR
             if (twoQrdsWhite()){
-                driveDistanceBlocking(DIST_AXLE_TO_QRDS+10, BASE_WHEEL_VELOCITY);
+                driveDistanceBlocking(DIST_AXLE_TO_QRDS+15, BASE_WHEEL_VELOCITY);
                 state.state_num = 2;
             }
             break;
@@ -222,6 +228,8 @@ int main(void) {
     T1CONbits.TCKPS = 0;
     TMR1 = 0;
     
+    setServoAngle(40);
+    
     //initialize a struct to hold the states of each custom flag
     flags = initializeFlags();
     
@@ -229,11 +237,11 @@ int main(void) {
     state = initializeState();
     
     state.state_num = 0;
-    state.finished_canyon = 1;
-    state.all_tasks_finished = 1;
-    state.collected_sample = 1;
-    state.deposited_sample = 1;
-    state.in_landing_area = 1;
+    state.finished_canyon = 0;
+    state.all_tasks_finished = 0;
+    state.collected_sample = 0;
+    state.deposited_sample = 0;
+    state.in_landing_area = 0;
     
     initializeLineFollowing();
     
