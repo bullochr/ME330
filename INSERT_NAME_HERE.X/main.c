@@ -236,12 +236,12 @@ int main(void) {
     //initialize a struct to hold the variables that define the state of the robot
     state = initializeState();
     
-    state.state_num = 0;
-    state.finished_canyon = 0;
-    state.all_tasks_finished = 0;
-    state.collected_sample = 0;
-    state.deposited_sample = 0;
-    state.in_landing_area = 0;
+//    state.state_num = 0;
+//    state.finished_canyon = 0;
+//    state.all_tasks_finished = 0;
+//    state.collected_sample = 0;
+//    state.deposited_sample = 0;
+//    state.in_landing_area = 0;
     
     initializeLineFollowing();
     

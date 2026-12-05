@@ -10,7 +10,7 @@
 void depositSample(){
     setLeftWheelVelocity(0);
     setRightWheelVelocity(0);
-    waitMsBlocking(500);
+    waitMsBlocking(300);
     if (ball_qrd_value <= BALL_COLOR_THRESHOLD){
         state.ball_white = 1;
         led_2_state = 0;
@@ -31,8 +31,10 @@ void depositSample(){
     waitMsBlocking(250);
     driveDistanceBlocking(200, BASE_WHEEL_VELOCITY);   //ADJUST TO REACH BIN
     waitMsBlocking(100);
+    setServoAngle(MIN_SERVO_ANGLE+10)
+    waitMsBlocking(100);
     setServoAngle(MIN_SERVO_ANGLE);
-    waitMsBlocking(500);
+    waitMsBlocking(200);
     setServoAngle(50);
     waitMsBlocking(600);
     setLeftWheelVelocity(-SLOW_WHEEL_VELOCITY);
