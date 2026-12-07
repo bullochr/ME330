@@ -31,11 +31,11 @@ void depositSample(){
     waitMsBlocking(250);
     driveDistanceBlocking(200, BASE_WHEEL_VELOCITY);   //ADJUST TO REACH BIN
     waitMsBlocking(100);
-    setServoAngle(MIN_SERVO_ANGLE+10)
+    setServoAngle(MIN_SERVO_ANGLE+10);
     waitMsBlocking(100);
     setServoAngle(MIN_SERVO_ANGLE);
     waitMsBlocking(200);
-    setServoAngle(50);
+    setServoAngle(60);
     waitMsBlocking(600);
     setLeftWheelVelocity(-SLOW_WHEEL_VELOCITY);
     setRightWheelVelocity(-SLOW_WHEEL_VELOCITY);
