@@ -109,11 +109,11 @@ Default Scalar Model: Small
 section                    address   length (PC units)   length (bytes) (dec)
 -------                    -------   -----------------   --------------------
 .text                        0x200               0xa36           0xf51  (3921)
-.const                       0xc36                0x8a            0xcf  (207)
-.text                        0xcc0              0x142a          0x1e3f  (7743)
-.dinit                      0x20ea                0x18            0x24  (36)
+.const                       0xc36                0x8e            0xd5  (213)
+.text                        0xcc4              0x14a4          0x1ef6  (7926)
+.dinit                      0x2168                0x18            0x24  (36)
 
-                 Total "program" memory used (bytes):         0x2e83  (11907) 73%
+                 Total "program" memory used (bytes):         0x2f40  (12096) 75%
 
 
 "data" Memory  [Origin = 0x800, Length = 0x800]
@@ -174,15 +174,15 @@ External Symbols in Program Memory (by address):
                   0x00044a                  ___floatunsisf
                   0x00044e                  ___nesf2
                   0x000452                  __funpack
-                  0x00047c                  ___subsf3x
                   0x00047c                  ___subsf3
+                  0x00047c                  ___subsf3x
                   0x00048e                  ___addsf3x
                   0x00048e                  ___addsf3
-                  0x000658                  ___divsf3x
                   0x000658                  ___divsf3
+                  0x000658                  ___divsf3x
                   0x0007ea                  __sdivf
-                  0x000816                  ___mulsf3
                   0x000816                  ___mulsf3x
+                  0x000816                  ___mulsf3
                   0x000922                  __dnrmpackf
                   0x000976                  __unpackdnrmf
                   0x0009d4                  __typef
@@ -203,141 +203,145 @@ External Symbols in Program Memory (by address):
                   0x000c48                  _FRONT_SHARP_THRESH_DIST
                   0x000c4a                  _LEFT_SHARP_THRESH_DIST
                   0x000c4c                  _RIGHT_SHARP_THRESH_DIST
-                  0x000c4e                  _LEFT_SHARP_DEPOSIT_DIST
-                  0x000c50                  _RIGHT_SHARP_DEPOSIT_DIST
-                  0x000c52                  _FORWARD
-                  0x000c54                  _BACKWARD
-                  0x000c56                  _MAX_WHEEL_SPEED
-                  0x000c5a                  _MIN_WHEEL_SPEED
-                  0x000c5e                  _MAX_INTEGRAL_VALUE
-                  0x000c60                  _BASE_WHEEL_PULSE_WIDTH
-                  0x000c62                  _CLOCK_FREQUENCY
-                  0x000c66                  _PWM_OFF
-                  0x000c68                  _PWM_ON
-                  0x000c6a                  _WHITE_THRESHOLD
-                  0x000c6c                  _BLACK_THRESHOLD
-                  0x000c6e                  _LOOSE_BLACK_THRESHOLD
-                  0x000c70                  _LOOSE_WHITE_THRESHOLD
-                  0x000c72                  _STRICT_BLACK_THRESHOLD
-                  0x000c74                  _BALL_COLOR_THRESHOLD
-                  0x000c76                  _PHOTO_DIODE_THRESHOLD
-                  0x000c78                  _MAX_SERVO_ANGLE
-                  0x000c7a                  _MIN_SATELLITE_ANGLE
-                  0x000c7c                  _MIN_SERVO_ANGLE
-                  0x000c7e                  _DIST_BEFORE_SAMPLE_COLLECTION
-                  0x000c80                  _SAMPLE_COLLECT_SERVO_ANGLE
-                  0x000c82                  _DIST_TO_SAMPLE_COLLECTION
-                  0x000c84                  _DIST_TO_SATELLITE
-                  0x000c86                  _LINE_WIDTH
-                  0x000c88                  _DIST_AXLE_TO_QRDS
-                  0x000c8a                  _IR_SATELITE_THRESH
-                  0x000c8c                  _LAND_STEPS_MM
-                  0x000c8e                  _CANYON_WHEEL_VELOCITY
-                  0x000c92                  _BASE_WHEEL_VELOCITY
-                  0x000c96                  _SLOW_WHEEL_VELOCITY
-                  0x000c9a                  _KP
-                  0x000c9e                  _KI
-                  0x000ca2                  _KD
-                  0x000ca6                  _SLOW_DOWN_COEFFICIENT
-                  0x000caa                  _RAMP_UP_SPEED
-                  0x000cc0                  _initializeState
-                  0x000d10                  _initializeFlags
-                  0x000d38                  _waitMsBlocking
-                  0x000d84                  _getNumSteps
-                  0x000dc6                  _velocityToPeriod
-                  0x000e42                  _setLeftWheelVelocity
-                  0x000e8a                  _setRightWheelVelocity
-                  0x000ed2                  _trimmedVelocityLineFollowing
-                  0x000f1a                  _trimmedVelocity
-                  0x000fae                  _resetWheelsState
-                  0x00100c                  _RotateLeftWheelDistance
-                  0x001038                  _RotateLeftWheelDistanceNoRamp
-                  0x001064                  _RotateRightWheelDistance
-                  0x001090                  _driveForwardDistance
-                  0x0010b2                  _bothWheelsFinished
-                  0x0010d0                  _driveBackwardDistance
-                  0x0010f6                  _turn90Degrees
-                  0x001140                  _turn90DegreesNoRamp
-                  0x00117c                  _initializeLineFollowing
-                  0x001194                  _allQrdsWhite
-                  0x0011c0                  _noQrdsBlack
-                  0x0011ec                  _allQrdsBlack
-                  0x001218                  _twoQrdsWhite
-                  0x001254                  _getCorrectionFactor
-                  0x001336                  _getCorrectionFactorHugLeft
-                  0x001434                  _followLine
-                  0x0014cc                  _hugLeftLine
-                  0x001534                  _canyonCorrection
-                  0x001674                  _initializeCanyonNavigation
-                  0x001688                  _updateWheelVelocity
-                  0x00191a                  _driveDistanceBlocking
-                  0x001962                  _turn90DegreesBlocking
-                  0x0019a8                  _leftQrdOnLine
-                  0x0019bc                  _centerQrdOnLine
-                  0x0019d0                  _turn180Degrees
-                  0x001a0c                  _configurePins
-                  0x001a4c                  _configureAD
-                  0x001ac4                  _configurePWM
-                  0x001b8a                  _setServoAngle
-                  0x001bd6                  _blinkLED1
-                  0x001c0a                  _blinkLED2
-                  0x001c3e                  _errorLED2
-                  0x001c70                  _depositSample
-                  0x001cf8                  _allTasksComplete
-                  0x001d18                  _stateMachine
-                  0x0020a6                  _main
+                  0x000c4e                  _RIGHT_SHARP_MIN_DIST
+                  0x000c50                  _LEFT_SHARP_MIN_DIST
+                  0x000c52                  _LEFT_SHARP_DEPOSIT_DIST
+                  0x000c54                  _RIGHT_SHARP_DEPOSIT_DIST
+                  0x000c56                  _FORWARD
+                  0x000c58                  _BACKWARD
+                  0x000c5a                  _MAX_WHEEL_SPEED
+                  0x000c5e                  _MIN_WHEEL_SPEED
+                  0x000c62                  _MAX_INTEGRAL_VALUE
+                  0x000c64                  _BASE_WHEEL_PULSE_WIDTH
+                  0x000c66                  _CLOCK_FREQUENCY
+                  0x000c6a                  _PWM_OFF
+                  0x000c6c                  _PWM_ON
+                  0x000c6e                  _WHITE_THRESHOLD
+                  0x000c70                  _BLACK_THRESHOLD
+                  0x000c72                  _LOOSE_BLACK_THRESHOLD
+                  0x000c74                  _LOOSE_WHITE_THRESHOLD
+                  0x000c76                  _STRICT_BLACK_THRESHOLD
+                  0x000c78                  _BALL_COLOR_THRESHOLD
+                  0x000c7a                  _PHOTO_DIODE_THRESHOLD
+                  0x000c7c                  _MAX_SERVO_ANGLE
+                  0x000c7e                  _MIN_SATELLITE_ANGLE
+                  0x000c80                  _MIN_SERVO_ANGLE
+                  0x000c82                  _DIST_BEFORE_SAMPLE_COLLECTION
+                  0x000c84                  _SAMPLE_COLLECT_SERVO_ANGLE
+                  0x000c86                  _DIST_TO_SAMPLE_COLLECTION
+                  0x000c88                  _DIST_TO_SATELLITE
+                  0x000c8a                  _LINE_WIDTH
+                  0x000c8c                  _DIST_AXLE_TO_QRDS
+                  0x000c8e                  _IR_SATELITE_THRESH
+                  0x000c90                  _LAND_STEPS_MM
+                  0x000c92                  _CANYON_WHEEL_VELOCITY
+                  0x000c96                  _BASE_WHEEL_VELOCITY
+                  0x000c9a                  _SLOW_WHEEL_VELOCITY
+                  0x000c9e                  _KP
+                  0x000ca2                  _KI
+                  0x000ca6                  _KD
+                  0x000caa                  _SLOW_DOWN_COEFFICIENT
+                  0x000cae                  _RAMP_UP_SPEED
+                  0x000cc4                  _initializeState
+                  0x000d14                  _initializeFlags
+                  0x000d3c                  _waitMsBlocking
+                  0x000d88                  _getNumSteps
+                  0x000dca                  _velocityToPeriod
+                  0x000e46                  _setLeftWheelVelocity
+                  0x000e8e                  _setRightWheelVelocity
+                  0x000ed6                  _trimmedVelocityLineFollowing
+                  0x000f1e                  _trimmedVelocity
+                  0x000fb2                  _resetWheelsState
+                  0x001010                  _RotateLeftWheelDistance
+                  0x00103c                  _RotateLeftWheelDistanceNoRamp
+                  0x001068                  _RotateRightWheelDistance
+                  0x001094                  _driveForwardDistance
+                  0x0010b6                  _bothWheelsFinished
+                  0x0010d4                  _driveBackwardDistance
+                  0x0010fa                  _turn90Degrees
+                  0x001144                  _turn90DegreesNoRamp
+                  0x001180                  _initializeLineFollowing
+                  0x001198                  _allQrdsWhite
+                  0x0011c4                  _noQrdsBlack
+                  0x0011f0                  _allQrdsBlack
+                  0x00121c                  _twoQrdsWhite
+                  0x001258                  _getCorrectionFactor
+                  0x00133a                  _getCorrectionFactorHugLeft
+                  0x001438                  _followLine
+                  0x0014d0                  _hugLeftLine
+                  0x001538                  _canyonCorrection
+                  0x001678                  _initializeCanyonNavigation
+                  0x00168c                  _updateWheelVelocity
+                  0x00191e                  _driveDistanceBlocking
+                  0x001966                  _turn90DegreesBlocking
+                  0x0019ac                  _leftQrdOnLine
+                  0x0019c0                  _centerQrdOnLine
+                  0x0019d4                  _turn180Degrees
+                  0x001a10                  _configurePins
+                  0x001a50                  _configureAD
+                  0x001ac8                  _configurePWM
+                  0x001b8e                  _setServoAngle
+                  0x001bda                  _blinkLED1
+                  0x001c0e                  _blinkLED2
+                  0x001c42                  _errorLED2
+                  0x001c74                  _depositSample
+                  0x001cfc                  _allTasksComplete
+                  0x001d1c                  _stateMachine
+                  0x002124                  _main
 
 External Symbols in Program Memory (by name):
 
-                  0x000c54                  _BACKWARD
-                  0x000c74                  _BALL_COLOR_THRESHOLD
-                  0x000c60                  _BASE_WHEEL_PULSE_WIDTH
-                  0x000c92                  _BASE_WHEEL_VELOCITY
-                  0x000c6c                  _BLACK_THRESHOLD
-                  0x000c8e                  _CANYON_WHEEL_VELOCITY
-                  0x000c62                  _CLOCK_FREQUENCY
-                  0x000c88                  _DIST_AXLE_TO_QRDS
-                  0x000c7e                  _DIST_BEFORE_SAMPLE_COLLECTION
-                  0x000c82                  _DIST_TO_SAMPLE_COLLECTION
-                  0x000c84                  _DIST_TO_SATELLITE
-                  0x000c52                  _FORWARD
+                  0x000c58                  _BACKWARD
+                  0x000c78                  _BALL_COLOR_THRESHOLD
+                  0x000c64                  _BASE_WHEEL_PULSE_WIDTH
+                  0x000c96                  _BASE_WHEEL_VELOCITY
+                  0x000c70                  _BLACK_THRESHOLD
+                  0x000c92                  _CANYON_WHEEL_VELOCITY
+                  0x000c66                  _CLOCK_FREQUENCY
+                  0x000c8c                  _DIST_AXLE_TO_QRDS
+                  0x000c82                  _DIST_BEFORE_SAMPLE_COLLECTION
+                  0x000c86                  _DIST_TO_SAMPLE_COLLECTION
+                  0x000c88                  _DIST_TO_SATELLITE
+                  0x000c56                  _FORWARD
                   0x000c48                  _FRONT_SHARP_THRESH_DIST
-                  0x000c8a                  _IR_SATELITE_THRESH
-                  0x000ca2                  _KD
-                  0x000c9e                  _KI
-                  0x000c9a                  _KP
-                  0x000c8c                  _LAND_STEPS_MM
-                  0x000c4e                  _LEFT_SHARP_DEPOSIT_DIST
+                  0x000c8e                  _IR_SATELITE_THRESH
+                  0x000ca6                  _KD
+                  0x000ca2                  _KI
+                  0x000c9e                  _KP
+                  0x000c90                  _LAND_STEPS_MM
+                  0x000c52                  _LEFT_SHARP_DEPOSIT_DIST
+                  0x000c50                  _LEFT_SHARP_MIN_DIST
                   0x000c4a                  _LEFT_SHARP_THRESH_DIST
-                  0x000c86                  _LINE_WIDTH
-                  0x000c6e                  _LOOSE_BLACK_THRESHOLD
-                  0x000c70                  _LOOSE_WHITE_THRESHOLD
-                  0x000c5e                  _MAX_INTEGRAL_VALUE
-                  0x000c78                  _MAX_SERVO_ANGLE
-                  0x000c56                  _MAX_WHEEL_SPEED
-                  0x000c7a                  _MIN_SATELLITE_ANGLE
-                  0x000c7c                  _MIN_SERVO_ANGLE
-                  0x000c5a                  _MIN_WHEEL_SPEED
-                  0x000c76                  _PHOTO_DIODE_THRESHOLD
+                  0x000c8a                  _LINE_WIDTH
+                  0x000c72                  _LOOSE_BLACK_THRESHOLD
+                  0x000c74                  _LOOSE_WHITE_THRESHOLD
+                  0x000c62                  _MAX_INTEGRAL_VALUE
+                  0x000c7c                  _MAX_SERVO_ANGLE
+                  0x000c5a                  _MAX_WHEEL_SPEED
+                  0x000c7e                  _MIN_SATELLITE_ANGLE
+                  0x000c80                  _MIN_SERVO_ANGLE
+                  0x000c5e                  _MIN_WHEEL_SPEED
+                  0x000c7a                  _PHOTO_DIODE_THRESHOLD
                   0x000c3e                  _PI
-                  0x000c66                  _PWM_OFF
-                  0x000c68                  _PWM_ON
-                  0x000caa                  _RAMP_UP_SPEED
-                  0x000c50                  _RIGHT_SHARP_DEPOSIT_DIST
+                  0x000c6a                  _PWM_OFF
+                  0x000c6c                  _PWM_ON
+                  0x000cae                  _RAMP_UP_SPEED
+                  0x000c54                  _RIGHT_SHARP_DEPOSIT_DIST
+                  0x000c4e                  _RIGHT_SHARP_MIN_DIST
                   0x000c4c                  _RIGHT_SHARP_THRESH_DIST
                   0x000c42                  _ROBOT_WIDTH_MM
-                  0x00100c                  _RotateLeftWheelDistance
-                  0x001038                  _RotateLeftWheelDistanceNoRamp
-                  0x001064                  _RotateRightWheelDistance
-                  0x000c80                  _SAMPLE_COLLECT_SERVO_ANGLE
+                  0x001010                  _RotateLeftWheelDistance
+                  0x00103c                  _RotateLeftWheelDistanceNoRamp
+                  0x001068                  _RotateRightWheelDistance
+                  0x000c84                  _SAMPLE_COLLECT_SERVO_ANGLE
                   0x000c46                  _SERVO_PWM_PERIOD
-                  0x000ca6                  _SLOW_DOWN_COEFFICIENT
-                  0x000c96                  _SLOW_WHEEL_VELOCITY
+                  0x000caa                  _SLOW_DOWN_COEFFICIENT
+                  0x000c9a                  _SLOW_WHEEL_VELOCITY
                   0x000c3c                  _STEPS_PER_REV
-                  0x000c72                  _STRICT_BLACK_THRESHOLD
+                  0x000c76                  _STRICT_BLACK_THRESHOLD
                   0x000c36                  _TILE_WIDTH
                   0x000c38                  _WHEEL_DIAMETER_MM
-                  0x000c6a                  _WHITE_THRESHOLD
+                  0x000c6e                  _WHITE_THRESHOLD
                   0x000348                  __ADC1Interrupt
                   0x0003f4                  __DefaultInterrupt
                   0x0002cc                  __OC1Interrupt
@@ -379,49 +383,49 @@ External Symbols in Program Memory (by name):
                   0x0009d4                  __typef
                   0x000976                  __unpackdnrmf
                   0x000ac0                  __unpackf
-                  0x0011ec                  _allQrdsBlack
-                  0x001194                  _allQrdsWhite
-                  0x001cf8                  _allTasksComplete
-                  0x001bd6                  _blinkLED1
-                  0x001c0a                  _blinkLED2
-                  0x0010b2                  _bothWheelsFinished
-                  0x001534                  _canyonCorrection
-                  0x0019bc                  _centerQrdOnLine
-                  0x001a4c                  _configureAD
-                  0x001ac4                  _configurePWM
-                  0x001a0c                  _configurePins
-                  0x001c70                  _depositSample
-                  0x0010d0                  _driveBackwardDistance
-                  0x00191a                  _driveDistanceBlocking
-                  0x001090                  _driveForwardDistance
-                  0x001c3e                  _errorLED2
-                  0x001434                  _followLine
-                  0x001254                  _getCorrectionFactor
-                  0x001336                  _getCorrectionFactorHugLeft
-                  0x000d84                  _getNumSteps
-                  0x0014cc                  _hugLeftLine
-                  0x001674                  _initializeCanyonNavigation
-                  0x000d10                  _initializeFlags
-                  0x00117c                  _initializeLineFollowing
-                  0x000cc0                  _initializeState
-                  0x0019a8                  _leftQrdOnLine
-                  0x0020a6                  _main
-                  0x0011c0                  _noQrdsBlack
-                  0x000fae                  _resetWheelsState
-                  0x000e42                  _setLeftWheelVelocity
-                  0x000e8a                  _setRightWheelVelocity
-                  0x001b8a                  _setServoAngle
-                  0x001d18                  _stateMachine
-                  0x000f1a                  _trimmedVelocity
-                  0x000ed2                  _trimmedVelocityLineFollowing
-                  0x0019d0                  _turn180Degrees
-                  0x0010f6                  _turn90Degrees
-                  0x001962                  _turn90DegreesBlocking
-                  0x001140                  _turn90DegreesNoRamp
-                  0x001218                  _twoQrdsWhite
-                  0x001688                  _updateWheelVelocity
-                  0x000dc6                  _velocityToPeriod
-                  0x000d38                  _waitMsBlocking
+                  0x0011f0                  _allQrdsBlack
+                  0x001198                  _allQrdsWhite
+                  0x001cfc                  _allTasksComplete
+                  0x001bda                  _blinkLED1
+                  0x001c0e                  _blinkLED2
+                  0x0010b6                  _bothWheelsFinished
+                  0x001538                  _canyonCorrection
+                  0x0019c0                  _centerQrdOnLine
+                  0x001a50                  _configureAD
+                  0x001ac8                  _configurePWM
+                  0x001a10                  _configurePins
+                  0x001c74                  _depositSample
+                  0x0010d4                  _driveBackwardDistance
+                  0x00191e                  _driveDistanceBlocking
+                  0x001094                  _driveForwardDistance
+                  0x001c42                  _errorLED2
+                  0x001438                  _followLine
+                  0x001258                  _getCorrectionFactor
+                  0x00133a                  _getCorrectionFactorHugLeft
+                  0x000d88                  _getNumSteps
+                  0x0014d0                  _hugLeftLine
+                  0x001678                  _initializeCanyonNavigation
+                  0x000d14                  _initializeFlags
+                  0x001180                  _initializeLineFollowing
+                  0x000cc4                  _initializeState
+                  0x0019ac                  _leftQrdOnLine
+                  0x002124                  _main
+                  0x0011c4                  _noQrdsBlack
+                  0x000fb2                  _resetWheelsState
+                  0x000e46                  _setLeftWheelVelocity
+                  0x000e8e                  _setRightWheelVelocity
+                  0x001b8e                  _setServoAngle
+                  0x001d1c                  _stateMachine
+                  0x000f1e                  _trimmedVelocity
+                  0x000ed6                  _trimmedVelocityLineFollowing
+                  0x0019d4                  _turn180Degrees
+                  0x0010fa                  _turn90Degrees
+                  0x001966                  _turn90DegreesBlocking
+                  0x001144                  _turn90DegreesNoRamp
+                  0x00121c                  _twoQrdsWhite
+                  0x00168c                  _updateWheelVelocity
+                  0x000dca                  _velocityToPeriod
+                  0x000d3c                  _waitMsBlocking
 
 Memory Configuration
 
@@ -590,30 +594,30 @@ __FDS
 .comment
  *(.comment)
 
-.debug_info       0x000000       0x522f
+.debug_info       0x000000       0x528f
  *(.debug_info)
- .debug_info      0x000000       0x45fe build/default/production/main.o
- .debug_info      0x0045fe         0x8d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(feqltle.XX_o)
- .debug_info      0x00468b         0x8b c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fgtge.XX_o)
- .debug_info      0x004716         0x8d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fixsfsi.XX_o)
- .debug_info      0x0047a3         0x8f c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatsisf.XX_o)
- .debug_info      0x004832         0x91 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatunsisf.XX_o)
- .debug_info      0x0048c3         0x89 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fne.XX_o)
- .debug_info      0x00494c         0x8d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack.XX_o)
- .debug_info      0x0049d9         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(addsf3x.XX_o)
- .debug_info      0x004a76         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(divsf3x.XX_o)
- .debug_info      0x004b13         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsf3x.XX_o)
- .debug_info      0x004bb0         0xa0 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(dnrmpackfx.XX_o)
- .debug_info      0x004c50         0xa2 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackdnrmfx.XX_o)
- .debug_info      0x004cf2         0x9c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(typefx.XX_o)
- .debug_info      0x004d8e         0x9f c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(propnanfx.XX_o)
- .debug_info      0x004e2d         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(spackfx.XX_o)
- .debug_info      0x004eca         0x9e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackfx.XX_o)
- .debug_info      0x004f68         0x8e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fcompare.XX_o)
- .debug_info      0x004ff6         0x8f c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatdisf.XX_o)
- .debug_info      0x005085         0x91 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatundisf.XX_o)
- .debug_info      0x005116         0x8b c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fpack.XX_o)
- .debug_info      0x0051a1         0x8e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack2.XX_o)
+ .debug_info      0x000000       0x465e build/default/production/main.o
+ .debug_info      0x00465e         0x8d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(feqltle.XX_o)
+ .debug_info      0x0046eb         0x8b c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fgtge.XX_o)
+ .debug_info      0x004776         0x8d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fixsfsi.XX_o)
+ .debug_info      0x004803         0x8f c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatsisf.XX_o)
+ .debug_info      0x004892         0x91 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatunsisf.XX_o)
+ .debug_info      0x004923         0x89 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fne.XX_o)
+ .debug_info      0x0049ac         0x8d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack.XX_o)
+ .debug_info      0x004a39         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(addsf3x.XX_o)
+ .debug_info      0x004ad6         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(divsf3x.XX_o)
+ .debug_info      0x004b73         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsf3x.XX_o)
+ .debug_info      0x004c10         0xa0 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(dnrmpackfx.XX_o)
+ .debug_info      0x004cb0         0xa2 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackdnrmfx.XX_o)
+ .debug_info      0x004d52         0x9c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(typefx.XX_o)
+ .debug_info      0x004dee         0x9f c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(propnanfx.XX_o)
+ .debug_info      0x004e8d         0x9d c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(spackfx.XX_o)
+ .debug_info      0x004f2a         0x9e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackfx.XX_o)
+ .debug_info      0x004fc8         0x8e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fcompare.XX_o)
+ .debug_info      0x005056         0x8f c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatdisf.XX_o)
+ .debug_info      0x0050e5         0x91 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatundisf.XX_o)
+ .debug_info      0x005176         0x8b c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fpack.XX_o)
+ .debug_info      0x005201         0x8e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack2.XX_o)
  *(.gnu.linkonce.wi.*)
 
 .debug_abbrev     0x000000        0x46f
@@ -641,39 +645,39 @@ __FDS
  .debug_abbrev    0x000447         0x14 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fpack.XX_o)
  .debug_abbrev    0x00045b         0x14 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack2.XX_o)
 
-.debug_line       0x000000        0xe93
+.debug_line       0x000000        0xea9
  *(.debug_line)
- .debug_line      0x000000        0x555 build/default/production/main.o
- .debug_line      0x000555         0x37 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(feqltle.XX_o)
- .debug_line      0x00058c         0x35 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fgtge.XX_o)
- .debug_line      0x0005c1         0x56 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fixsfsi.XX_o)
- .debug_line      0x000617         0x3a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatsisf.XX_o)
- .debug_line      0x000651         0x3b c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatunsisf.XX_o)
- .debug_line      0x00068c         0x33 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fne.XX_o)
- .debug_line      0x0006bf         0x4a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack.XX_o)
- .debug_line      0x000709        0x136 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(addsf3x.XX_o)
- .debug_line      0x00083f        0x124 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(divsf3x.XX_o)
- .debug_line      0x000963         0xcc c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsf3x.XX_o)
- .debug_line      0x000a2f         0x72 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(dnrmpackfx.XX_o)
- .debug_line      0x000aa1         0x7a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackdnrmfx.XX_o)
- .debug_line      0x000b1b         0x5e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(typefx.XX_o)
- .debug_line      0x000b79         0x51 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(propnanfx.XX_o)
- .debug_line      0x000bca         0x98 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(spackfx.XX_o)
- .debug_line      0x000c62         0x79 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackfx.XX_o)
- .debug_line      0x000cdb         0x1a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(errno.XX_o)
- .debug_line      0x000cf5         0x53 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fcompare.XX_o)
- .debug_line      0x000d48         0x47 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatdisf.XX_o)
- .debug_line      0x000d8f         0x6c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatundisf.XX_o)
- .debug_line      0x000dfb         0x5a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fpack.XX_o)
- .debug_line      0x000e55         0x3e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack2.XX_o)
+ .debug_line      0x000000        0x56b build/default/production/main.o
+ .debug_line      0x00056b         0x37 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(feqltle.XX_o)
+ .debug_line      0x0005a2         0x35 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fgtge.XX_o)
+ .debug_line      0x0005d7         0x56 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fixsfsi.XX_o)
+ .debug_line      0x00062d         0x3a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatsisf.XX_o)
+ .debug_line      0x000667         0x3b c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatunsisf.XX_o)
+ .debug_line      0x0006a2         0x33 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fne.XX_o)
+ .debug_line      0x0006d5         0x4a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack.XX_o)
+ .debug_line      0x00071f        0x136 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(addsf3x.XX_o)
+ .debug_line      0x000855        0x124 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(divsf3x.XX_o)
+ .debug_line      0x000979         0xcc c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(mulsf3x.XX_o)
+ .debug_line      0x000a45         0x72 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(dnrmpackfx.XX_o)
+ .debug_line      0x000ab7         0x7a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackdnrmfx.XX_o)
+ .debug_line      0x000b31         0x5e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(typefx.XX_o)
+ .debug_line      0x000b8f         0x51 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(propnanfx.XX_o)
+ .debug_line      0x000be0         0x98 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(spackfx.XX_o)
+ .debug_line      0x000c78         0x79 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(unpackfx.XX_o)
+ .debug_line      0x000cf1         0x1a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(errno.XX_o)
+ .debug_line      0x000d0b         0x53 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fcompare.XX_o)
+ .debug_line      0x000d5e         0x47 c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatdisf.XX_o)
+ .debug_line      0x000da5         0x6c c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(floatundisf.XX_o)
+ .debug_line      0x000e11         0x5a c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(fpack.XX_o)
+ .debug_line      0x000e6b         0x3e c:/program files/microchip/xc16/v2.10/bin/bin/../../lib\libc99-pic30-elf.a(funpack2.XX_o)
 
 .debug_frame      0x000000        0x60a
  *(.debug_frame)
  .debug_frame     0x000000        0x60a build/default/production/main.o
 
-.debug_str        0x000000        0x560
+.debug_str        0x000000        0x589
  *(.debug_str)
- .debug_str       0x000000        0x560 build/default/production/main.o
+ .debug_str       0x000000        0x589 build/default/production/main.o
 
 .debug_loc
  *(.debug_loc)
@@ -682,10 +686,10 @@ __FDS
  *(.debug_macinfo)
 
 .debug_pubnames
-                  0x000000        0x831
+                  0x000000        0x862
  *(.debug_pubnames)
  .debug_pubnames
-                  0x000000        0x831 build/default/production/main.o
+                  0x000000        0x862 build/default/production/main.o
 
 .debug_ranges
  *(.debug_ranges)
@@ -1444,8 +1448,8 @@ __c30_signature
  .ivt._T4Interrupt
                   0x00004a          0x2 build/default/production/main.o
 
-.const              0x8c36         0x8a load address 0x000c36  
- .const             0x8c36         0x8a build/default/production/main.o
+.const              0x8c36         0x8e load address 0x000c36  
+ .const             0x8c36         0x8e build/default/production/main.o
                     0x8c36                  _TILE_WIDTH
                     0x8c38                  _WHEEL_DIAMETER_MM
                     0x8c3c                  _STEPS_PER_REV
@@ -1455,92 +1459,94 @@ __c30_signature
                     0x8c48                  _FRONT_SHARP_THRESH_DIST
                     0x8c4a                  _LEFT_SHARP_THRESH_DIST
                     0x8c4c                  _RIGHT_SHARP_THRESH_DIST
-                    0x8c4e                  _LEFT_SHARP_DEPOSIT_DIST
-                    0x8c50                  _RIGHT_SHARP_DEPOSIT_DIST
-                    0x8c52                  _FORWARD
-                    0x8c54                  _BACKWARD
-                    0x8c56                  _MAX_WHEEL_SPEED
-                    0x8c5a                  _MIN_WHEEL_SPEED
-                    0x8c5e                  _MAX_INTEGRAL_VALUE
-                    0x8c60                  _BASE_WHEEL_PULSE_WIDTH
-                    0x8c62                  _CLOCK_FREQUENCY
-                    0x8c66                  _PWM_OFF
-                    0x8c68                  _PWM_ON
-                    0x8c6a                  _WHITE_THRESHOLD
-                    0x8c6c                  _BLACK_THRESHOLD
-                    0x8c6e                  _LOOSE_BLACK_THRESHOLD
-                    0x8c70                  _LOOSE_WHITE_THRESHOLD
-                    0x8c72                  _STRICT_BLACK_THRESHOLD
-                    0x8c74                  _BALL_COLOR_THRESHOLD
-                    0x8c76                  _PHOTO_DIODE_THRESHOLD
-                    0x8c78                  _MAX_SERVO_ANGLE
-                    0x8c7a                  _MIN_SATELLITE_ANGLE
-                    0x8c7c                  _MIN_SERVO_ANGLE
-                    0x8c7e                  _DIST_BEFORE_SAMPLE_COLLECTION
-                    0x8c80                  _SAMPLE_COLLECT_SERVO_ANGLE
-                    0x8c82                  _DIST_TO_SAMPLE_COLLECTION
-                    0x8c84                  _DIST_TO_SATELLITE
-                    0x8c86                  _LINE_WIDTH
-                    0x8c88                  _DIST_AXLE_TO_QRDS
-                    0x8c8a                  _IR_SATELITE_THRESH
-                    0x8c8c                  _LAND_STEPS_MM
-                    0x8c8e                  _CANYON_WHEEL_VELOCITY
-                    0x8c92                  _BASE_WHEEL_VELOCITY
-                    0x8c96                  _SLOW_WHEEL_VELOCITY
-                    0x8c9a                  _KP
-                    0x8c9e                  _KI
-                    0x8ca2                  _KD
-                    0x8ca6                  _SLOW_DOWN_COEFFICIENT
-                    0x8caa                  _RAMP_UP_SPEED
+                    0x8c4e                  _RIGHT_SHARP_MIN_DIST
+                    0x8c50                  _LEFT_SHARP_MIN_DIST
+                    0x8c52                  _LEFT_SHARP_DEPOSIT_DIST
+                    0x8c54                  _RIGHT_SHARP_DEPOSIT_DIST
+                    0x8c56                  _FORWARD
+                    0x8c58                  _BACKWARD
+                    0x8c5a                  _MAX_WHEEL_SPEED
+                    0x8c5e                  _MIN_WHEEL_SPEED
+                    0x8c62                  _MAX_INTEGRAL_VALUE
+                    0x8c64                  _BASE_WHEEL_PULSE_WIDTH
+                    0x8c66                  _CLOCK_FREQUENCY
+                    0x8c6a                  _PWM_OFF
+                    0x8c6c                  _PWM_ON
+                    0x8c6e                  _WHITE_THRESHOLD
+                    0x8c70                  _BLACK_THRESHOLD
+                    0x8c72                  _LOOSE_BLACK_THRESHOLD
+                    0x8c74                  _LOOSE_WHITE_THRESHOLD
+                    0x8c76                  _STRICT_BLACK_THRESHOLD
+                    0x8c78                  _BALL_COLOR_THRESHOLD
+                    0x8c7a                  _PHOTO_DIODE_THRESHOLD
+                    0x8c7c                  _MAX_SERVO_ANGLE
+                    0x8c7e                  _MIN_SATELLITE_ANGLE
+                    0x8c80                  _MIN_SERVO_ANGLE
+                    0x8c82                  _DIST_BEFORE_SAMPLE_COLLECTION
+                    0x8c84                  _SAMPLE_COLLECT_SERVO_ANGLE
+                    0x8c86                  _DIST_TO_SAMPLE_COLLECTION
+                    0x8c88                  _DIST_TO_SATELLITE
+                    0x8c8a                  _LINE_WIDTH
+                    0x8c8c                  _DIST_AXLE_TO_QRDS
+                    0x8c8e                  _IR_SATELITE_THRESH
+                    0x8c90                  _LAND_STEPS_MM
+                    0x8c92                  _CANYON_WHEEL_VELOCITY
+                    0x8c96                  _BASE_WHEEL_VELOCITY
+                    0x8c9a                  _SLOW_WHEEL_VELOCITY
+                    0x8c9e                  _KP
+                    0x8ca2                  _KI
+                    0x8ca6                  _KD
+                    0x8caa                  _SLOW_DOWN_COEFFICIENT
+                    0x8cae                  _RAMP_UP_SPEED
 
-.text             0x000cc0       0x142a
- .text            0x000cc0       0x142a build/default/production/main.o
-                  0x000cc0                  _initializeState
-                  0x000d10                  _initializeFlags
-                  0x000d38                  _waitMsBlocking
-                  0x000d84                  _getNumSteps
-                  0x000dc6                  _velocityToPeriod
-                  0x000e42                  _setLeftWheelVelocity
-                  0x000e8a                  _setRightWheelVelocity
-                  0x000ed2                  _trimmedVelocityLineFollowing
-                  0x000f1a                  _trimmedVelocity
-                  0x000fae                  _resetWheelsState
-                  0x00100c                  _RotateLeftWheelDistance
-                  0x001038                  _RotateLeftWheelDistanceNoRamp
-                  0x001064                  _RotateRightWheelDistance
-                  0x001090                  _driveForwardDistance
-                  0x0010b2                  _bothWheelsFinished
-                  0x0010d0                  _driveBackwardDistance
-                  0x0010f6                  _turn90Degrees
-                  0x001140                  _turn90DegreesNoRamp
-                  0x00117c                  _initializeLineFollowing
-                  0x001194                  _allQrdsWhite
-                  0x0011c0                  _noQrdsBlack
-                  0x0011ec                  _allQrdsBlack
-                  0x001218                  _twoQrdsWhite
-                  0x001254                  _getCorrectionFactor
-                  0x001336                  _getCorrectionFactorHugLeft
-                  0x001434                  _followLine
-                  0x0014cc                  _hugLeftLine
-                  0x001534                  _canyonCorrection
-                  0x001674                  _initializeCanyonNavigation
-                  0x001688                  _updateWheelVelocity
-                  0x00191a                  _driveDistanceBlocking
-                  0x001962                  _turn90DegreesBlocking
-                  0x0019a8                  _leftQrdOnLine
-                  0x0019bc                  _centerQrdOnLine
-                  0x0019d0                  _turn180Degrees
-                  0x001a0c                  _configurePins
-                  0x001a4c                  _configureAD
-                  0x001ac4                  _configurePWM
-                  0x001b8a                  _setServoAngle
-                  0x001bd6                  _blinkLED1
-                  0x001c0a                  _blinkLED2
-                  0x001c3e                  _errorLED2
-                  0x001c70                  _depositSample
-                  0x001cf8                  _allTasksComplete
-                  0x001d18                  _stateMachine
-                  0x0020a6                  _main
+.text             0x000cc4       0x14a4
+ .text            0x000cc4       0x14a4 build/default/production/main.o
+                  0x000cc4                  _initializeState
+                  0x000d14                  _initializeFlags
+                  0x000d3c                  _waitMsBlocking
+                  0x000d88                  _getNumSteps
+                  0x000dca                  _velocityToPeriod
+                  0x000e46                  _setLeftWheelVelocity
+                  0x000e8e                  _setRightWheelVelocity
+                  0x000ed6                  _trimmedVelocityLineFollowing
+                  0x000f1e                  _trimmedVelocity
+                  0x000fb2                  _resetWheelsState
+                  0x001010                  _RotateLeftWheelDistance
+                  0x00103c                  _RotateLeftWheelDistanceNoRamp
+                  0x001068                  _RotateRightWheelDistance
+                  0x001094                  _driveForwardDistance
+                  0x0010b6                  _bothWheelsFinished
+                  0x0010d4                  _driveBackwardDistance
+                  0x0010fa                  _turn90Degrees
+                  0x001144                  _turn90DegreesNoRamp
+                  0x001180                  _initializeLineFollowing
+                  0x001198                  _allQrdsWhite
+                  0x0011c4                  _noQrdsBlack
+                  0x0011f0                  _allQrdsBlack
+                  0x00121c                  _twoQrdsWhite
+                  0x001258                  _getCorrectionFactor
+                  0x00133a                  _getCorrectionFactorHugLeft
+                  0x001438                  _followLine
+                  0x0014d0                  _hugLeftLine
+                  0x001538                  _canyonCorrection
+                  0x001678                  _initializeCanyonNavigation
+                  0x00168c                  _updateWheelVelocity
+                  0x00191e                  _driveDistanceBlocking
+                  0x001966                  _turn90DegreesBlocking
+                  0x0019ac                  _leftQrdOnLine
+                  0x0019c0                  _centerQrdOnLine
+                  0x0019d4                  _turn180Degrees
+                  0x001a10                  _configurePins
+                  0x001a50                  _configureAD
+                  0x001ac8                  _configurePWM
+                  0x001b8e                  _setServoAngle
+                  0x001bda                  _blinkLED1
+                  0x001c0e                  _blinkLED2
+                  0x001c42                  _errorLED2
+                  0x001c74                  _depositSample
+                  0x001cfc                  _allTasksComplete
+                  0x001d1c                  _stateMachine
+                  0x002124                  _main
 
-.dinit            0x0020ea         0x18
- .dinit           0x0020ea         0x18 data_init
+.dinit            0x002168         0x18
+ .dinit           0x002168         0x18 data_init

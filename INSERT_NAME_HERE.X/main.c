@@ -84,7 +84,7 @@ void stateMachine(){
             
         case (2): //both wheels are on the line, this state will turn the robot to prepare for line following
             ; //this prevents a compiler error due to a declaration following a label
-            int turn_left = 0;
+            int turn_left = -1; //default to left turn
             if (state.turneddirection != -1){ //this means we are returning from ball deposition
                 if (state.turneddirection == 1){  //If hit the line and had previously turned left
                     turn_left = -1;
@@ -96,16 +96,12 @@ void stateMachine(){
                     state.turneddirection = -1;
                 }
                 
-            }else{
-                if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST){
+            }else if (state.finished_canyon == 1 && state.all_tasks_finished == 0){
+               if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST){
                     turn_left = 1;
-                } 
-                
-                else{
-                    turn_left = -1;
-                }    
+                }
             }
-            
+                        
             setLeftWheelVelocity(-turn_left * SLOW_WHEEL_VELOCITY);
             setRightWheelVelocity(turn_left * SLOW_WHEEL_VELOCITY);
             state.state_num = 3;
@@ -130,44 +126,63 @@ void stateMachine(){
             break;
             
         case 10: //Canyon Forward
-//            if (noQrdsBlack()){
-//                led_1_state = 1;
-//                led_2_state = 1;
-//                driveDistanceBlocking(DIST_AXLE_TO_QRDS + LINE_WIDTH, SLOW_WHEEL_VELOCITY);
-//                state.state_num = 2;
-//                state.finished_canyon = 1;
-//            }
             
             if(state.num_canyon_tiles_finished >= 4){
-                setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
-                setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
-                state.finished_canyon = 1;
-                if (twoQrdsWhite()){
-                    driveDistanceBlocking(5, SLOW_WHEEL_VELOCITY);
-                    setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
-                    setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
-                    state.state_num = 30;
-                }
+                state.state_num = 11;//exit canyon
+                
             }else{
                 driveDistanceBlocking(TILE_WIDTH, CANYON_WHEEL_VELOCITY);
-                //no walls detected
-                if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value < LEFT_SHARP_THRESH_DIST){
-                    //no wall detected, do nothing
-                    
-                } else {
+                
+                char wall_detected = 0;
+                while (wall_detected == 0){ //wait until a wall is detected
                     //right detects a wall, left doesnt
                     if (right_sharp_value > RIGHT_SHARP_THRESH_DIST && left_sharp_value < LEFT_SHARP_THRESH_DIST){
                         turn90DegreesBlocking(0);
+                        wall_detected = 1;
 
                     //right doesnt detect a wall, left does
                     } else if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST){
                         turn90DegreesBlocking(1);
-                    }    
-                    
-                    state.num_canyon_tiles_finished++;
-                    
+                        wall_detected = 1;
+                        
+                    } else if (right_sharp_value > RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST)  {
+                        wall_detected = 1;
+
+                    } 
                 }
+                
+                state.num_canyon_tiles_finished++;
+                 
             }
+            break;
+            
+        case 11: //exit canyon
+            if (right_sharp_value < RIGHT_SHARP_MIN_DIST && left_sharp_value < LEFT_SHARP_MIN_DIST){
+                //no wall detected, do nothing
+                setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
+                setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
+
+            } else {
+                //right detects a wall, left doesnt
+                if (right_sharp_value > RIGHT_SHARP_MIN_DIST ){
+                    setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
+                    setRightWheelVelocity(SLOW_WHEEL_VELOCITY+100);
+
+                //right doesnt detect a wall, left does
+                } else if (left_sharp_value > LEFT_SHARP_MIN_DIST){
+                    setLeftWheelVelocity(SLOW_WHEEL_VELOCITY+100);
+                    setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
+                }    
+            }
+            
+            if (twoQrdsWhite()){
+                waitMsBlocking(20);
+                setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
+                setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
+                state.finished_canyon = 1;
+                state.state_num = 30;
+            }
+            
             break;
             
         case 24: //Landing Zone
@@ -207,8 +222,9 @@ void stateMachine(){
             
         case 30: // BACK TO LINE FOLLOWING FROM PERDENDICULAR
             if (twoQrdsWhite()){
-                driveDistanceBlocking(DIST_AXLE_TO_QRDS+15, BASE_WHEEL_VELOCITY);
+                driveDistanceBlocking(DIST_AXLE_TO_QRDS+25, SLOW_WHEEL_VELOCITY);
                 state.state_num = 2;
+                blinkLED2(3);
             }
             break;
         
@@ -251,16 +267,18 @@ int main(void) {
         }
         stateMachine();
         
-//        if (ball_qrd_value <= BALL_COLOR_THRESHOLD){
-//            state.ball_white = 1;
-//            led_2_state = 0;
+//        if (right_sharp_value > RIGHT_SHARP_THRESH_DIST){
 //            led_1_state = 1;
-//        }
-//        else if ((ball_qrd_value > BALL_COLOR_THRESHOLD)){
-//            state.ball_white = 0;
+//        } else{
 //            led_1_state = 0;
-//            led_2_state = 1;
 //        }
+//        
+//        if (left_sharp_value > LEFT_SHARP_THRESH_DIST){
+//            led_2_state = 1;
+//        } else{
+//            led_2_state = 0;
+//        }
+        
     }
     return 0;
 }

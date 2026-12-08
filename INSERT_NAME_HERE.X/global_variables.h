@@ -48,6 +48,9 @@ const int FRONT_SHARP_THRESH_DIST = 300; // Front SHARP distance. Higher = close
 const int LEFT_SHARP_THRESH_DIST = 350; // Left SHARP distance threshold. ~1.5 ft
 const int RIGHT_SHARP_THRESH_DIST = 600; // RIght SHARP distance threshold. ~1.5 ft
 
+const int RIGHT_SHARP_MIN_DIST = 1000;
+const int LEFT_SHARP_MIN_DIST = 2000;
+
 const int LEFT_SHARP_DEPOSIT_DIST = 1000; // Left SHARP distance threshold. ~1.5 ft
 const int RIGHT_SHARP_DEPOSIT_DIST = 2000; // RIght SHARP distance threshold. ~1.5 ft
 
