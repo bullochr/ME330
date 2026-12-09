@@ -100,9 +100,11 @@ void stateMachine(){
                     state.turneddirection = -1;
                 }
                 
-            }else if (state.finished_canyon == 1 && state.all_tasks_finished == 0){
-               if (right_sharp_value < RIGHT_SHARP_THRESH_DIST && left_sharp_value > LEFT_SHARP_THRESH_DIST){
+            //if we are exiting the canyon
+            }else if (state.exiting_canyon == 1){
+               if (right_sharp_value < 2 * left_sharp_value){
                     turn_left = 1;
+                    state.exiting_canyon = 0;
                 }
             }
                         
@@ -170,11 +172,11 @@ void stateMachine(){
                 //right detects a wall, left doesnt
                 if (right_sharp_value > RIGHT_SHARP_MIN_DIST ){
                     setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
-                    setRightWheelVelocity(SLOW_WHEEL_VELOCITY+100);
+                    setRightWheelVelocity(SLOW_WHEEL_VELOCITY+80);
 
                 //right doesnt detect a wall, left does
                 } else if (left_sharp_value > LEFT_SHARP_MIN_DIST){
-                    setLeftWheelVelocity(SLOW_WHEEL_VELOCITY+100);
+                    setLeftWheelVelocity(SLOW_WHEEL_VELOCITY+80);
                     setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
                 }    
             }
@@ -184,6 +186,7 @@ void stateMachine(){
                 setLeftWheelVelocity(SLOW_WHEEL_VELOCITY);
                 setRightWheelVelocity(SLOW_WHEEL_VELOCITY);
                 state.finished_canyon = 1;
+                state.exiting_canyon = 1;
                 state.state_num = 30;
             }
             
@@ -263,13 +266,21 @@ int main(void) {
 //    state.deposited_sample = 1;
 //    state.in_landing_area = 0;
     
-//    initializeLineFollowing();
+    initializeLineFollowing();
     
     while(1){ 
-//        if (state.state_num != 0){
-//           updateWheelVelocity();
-//        }
-//        stateMachine();
+        if (state.state_num != 0){
+           updateWheelVelocity();
+        }
+        stateMachine();
+        
+        if (right_sharp_value < 2 * left_sharp_value){
+            led_1_state = 1;
+            led_2_state = 0;
+        } else {
+            led_1_state = 0;
+            led_2_state = 1;
+        }
         
 //        
 //        if (ball_qrd_value < WHITE_THRESHOLD){
@@ -278,16 +289,16 @@ int main(void) {
 //            led_1_state = 0;
 //        }
 //        
-        if (left_sharp_value > LEFT_SHARP_THRESH_DIST){
-            led_1_state = 1;
-        } else{
-            led_1_state = 0;
-        }
-        if (right_sharp_value > RIGHT_SHARP_THRESH_DIST){
-            led_2_state = 1;
-        } else{
-            led_2_state = 0;
-        }
+//        if (left_sharp_value > LEFT_SHARP_THRESH_DIST){
+//            led_1_state = 1;
+//        } else{
+//            led_1_state = 0;
+//        }
+//        if (right_sharp_value > RIGHT_SHARP_THRESH_DIST){
+//            led_2_state = 1;
+//        } else{
+//            led_2_state = 0;
+//        }
         
     }
     return 0;

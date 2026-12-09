@@ -179,8 +179,8 @@ void turn90Degrees(int turn_left){
     waitMsBlocking(250);
     int dist_mm = (int)(0.25*PI*ROBOT_WIDTH_MM) + 40; //calculates num_steps to travel 1/4 circumference of a circle with diam = ROBOT_WIDTH
     if(turn_left){ //rotate wheels equally in opposing directions
-        RotateLeftWheelDistance(-dist_mm);
-        RotateRightWheelDistance(dist_mm); 
+        RotateLeftWheelDistance(-dist_mm - 2); //left turn correction factor
+        RotateRightWheelDistance(dist_mm + 2); 
     }else{
         RotateLeftWheelDistance(dist_mm);
         RotateRightWheelDistance(-dist_mm); 

@@ -38,7 +38,8 @@
 #define servo_pulse_width OC3R
 
 //Global constants
-const int TILE_WIDTH = 610;
+//const int TILE_WIDTH = 610;
+const int TILE_WIDTH = 615;
 const float WHEEL_DIAMETER_MM = 89.95; //mm
 const int STEPS_PER_REV = 800; //quarter stepping
 const float PI = 3.141592;
@@ -48,8 +49,8 @@ const int FRONT_SHARP_THRESH_DIST = 300; // Front SHARP distance. Higher = close
 const int LEFT_SHARP_THRESH_DIST = 450; // Left SHARP distance threshold. ~1.5 ft
 const int RIGHT_SHARP_THRESH_DIST = 700; // RIght SHARP distance threshold. ~1.5 ft
 
-const int RIGHT_SHARP_MIN_DIST = 1000;
-const int LEFT_SHARP_MIN_DIST = 2000;
+const int RIGHT_SHARP_MIN_DIST = 1300;
+const int LEFT_SHARP_MIN_DIST = 2500;
 
 const int LEFT_SHARP_DEPOSIT_DIST = 1000; // Left SHARP distance threshold. ~1.5 ft
 const int RIGHT_SHARP_DEPOSIT_DIST = 2000; // RIght SHARP distance threshold. ~1.5 ft
@@ -71,7 +72,7 @@ const int BLACK_THRESHOLD = 2400; //qrd values above this are considered to be o
 const int LOOSE_BLACK_THRESHOLD = 2300;
 const int LOOSE_WHITE_THRESHOLD = 2300;
 const int STRICT_BLACK_THRESHOLD = 2600;
-const int STRICT_WHITE_THRESHOLD = 1700;
+const int STRICT_WHITE_THRESHOLD = 1600;
 const int TURNING_BLACK_THRESHOLD = 2000;
 
 const int BALL_COLOR_THRESHOLD = 2500; //still need refining probably, initial guess 2500
