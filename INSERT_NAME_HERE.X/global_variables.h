@@ -45,8 +45,8 @@ const float PI = 3.141592;
 const float ROBOT_WIDTH_MM = 203.0; //distance from wheel to wheel
 const int SERVO_PWM_PERIOD = 10000; //leave this at 10000 to keep pwm at 50hz
 const int FRONT_SHARP_THRESH_DIST = 300; // Front SHARP distance. Higher = closer, lower = farther away
-const int LEFT_SHARP_THRESH_DIST = 350; // Left SHARP distance threshold. ~1.5 ft
-const int RIGHT_SHARP_THRESH_DIST = 600; // RIght SHARP distance threshold. ~1.5 ft
+const int LEFT_SHARP_THRESH_DIST = 450; // Left SHARP distance threshold. ~1.5 ft
+const int RIGHT_SHARP_THRESH_DIST = 700; // RIght SHARP distance threshold. ~1.5 ft
 
 const int RIGHT_SHARP_MIN_DIST = 1000;
 const int LEFT_SHARP_MIN_DIST = 2000;
@@ -71,6 +71,8 @@ const int BLACK_THRESHOLD = 2400; //qrd values above this are considered to be o
 const int LOOSE_BLACK_THRESHOLD = 2300;
 const int LOOSE_WHITE_THRESHOLD = 2300;
 const int STRICT_BLACK_THRESHOLD = 2600;
+const int STRICT_WHITE_THRESHOLD = 1700;
+const int TURNING_BLACK_THRESHOLD = 2000;
 
 const int BALL_COLOR_THRESHOLD = 2500; //still need refining probably, initial guess 2500
 const int PHOTO_DIODE_THRESHOLD = 1500;
@@ -83,6 +85,7 @@ const int DIST_BEFORE_SAMPLE_COLLECTION = 15;
 const int SAMPLE_COLLECT_SERVO_ANGLE = 40;
 const int DIST_TO_SAMPLE_COLLECTION = 400;
 const int DIST_TO_SATELLITE = 25;
+const int SATELLITE_BUFFER_DIST = 20;
 
 const int LINE_WIDTH = 25;
 const int DIST_AXLE_TO_QRDS = 36; // how far in front of the axle the qrd sensors are

@@ -28,10 +28,13 @@ void stateMachine(){
             }
             
             if(allQrdsWhite()){//check if the robot ran into a T in the line
-                driveDistanceBlocking(DIST_AXLE_TO_QRDS + LINE_WIDTH, SLOW_WHEEL_VELOCITY);
-                state.state_num = 2;
-                
-            } else if (allQrdsBlack()){ //check if the robot entered the canyon
+                //only look for all white in line following when leaving the lander or re-entering it
+                if(state.left_landing_area == 0 || state.all_tasks_finished == 1){
+                    state.left_landing_area = 1;
+                    driveDistanceBlocking(DIST_AXLE_TO_QRDS + LINE_WIDTH, SLOW_WHEEL_VELOCITY);
+                    state.state_num = 2;
+                }
+            }else if (allQrdsBlack()){ //check if the robot entered the canyon
                 resetWheelsState();
                 driveDistanceBlocking(10, BASE_WHEEL_VELOCITY); // drive straight a few steps and check if qrds are still black. 
                                             //This prevents false positives when crossing between tiles
@@ -40,6 +43,7 @@ void stateMachine(){
                     if(state.finished_canyon == 0){
                         state.state_num = 10;
                     } else if (state.all_tasks_finished){
+                        driveDistanceBlocking(SATELLITE_BUFFER_DIST, SLOW_WHEEL_VELOCITY); //get away from the line a little
                         resetWheelsState();          // cancel the current forward move
                         state.in_landing_area = 1;
                         setLeftWheelVelocity(-SLOW_WHEEL_VELOCITY);
@@ -108,9 +112,9 @@ void stateMachine(){
             break;
             
         case 3: 
-            if(right_qrd_value > LOOSE_BLACK_THRESHOLD && center_qrd_value < WHITE_THRESHOLD && left_qrd_value > LOOSE_BLACK_THRESHOLD){
+            if(onLine()){
                 if (state.in_landing_area){
-                    driveDistanceBlocking(DIST_TO_SATELLITE, SLOW_WHEEL_VELOCITY);
+                    driveDistanceBlocking(DIST_TO_SATELLITE + SATELLITE_BUFFER_DIST, SLOW_WHEEL_VELOCITY);
                     setServoAngle(MIN_SATELLITE_ANGLE);
                     waitMsBlocking(200);
                     state.state_num = 24;
@@ -253,31 +257,37 @@ int main(void) {
     state = initializeState();
     
 //    state.state_num = 0;
-//    state.finished_canyon = 0;
-//    state.all_tasks_finished = 0;
-//    state.collected_sample = 0;
-//    state.deposited_sample = 0;
+//    state.finished_canyon = 1;
+//    state.all_tasks_finished = 1;
+//    state.collected_sample = 1;
+//    state.deposited_sample = 1;
 //    state.in_landing_area = 0;
     
-    initializeLineFollowing();
+//    initializeLineFollowing();
     
     while(1){ 
-        if (state.state_num != 0){
-           updateWheelVelocity();
-        }
-        stateMachine();
+//        if (state.state_num != 0){
+//           updateWheelVelocity();
+//        }
+//        stateMachine();
         
-//        if (right_sharp_value > RIGHT_SHARP_THRESH_DIST){
+//        
+//        if (ball_qrd_value < WHITE_THRESHOLD){
 //            led_1_state = 1;
 //        } else{
 //            led_1_state = 0;
 //        }
 //        
-//        if (left_sharp_value > LEFT_SHARP_THRESH_DIST){
-//            led_2_state = 1;
-//        } else{
-//            led_2_state = 0;
-//        }
+        if (left_sharp_value > LEFT_SHARP_THRESH_DIST){
+            led_1_state = 1;
+        } else{
+            led_1_state = 0;
+        }
+        if (right_sharp_value > RIGHT_SHARP_THRESH_DIST){
+            led_2_state = 1;
+        } else{
+            led_2_state = 0;
+        }
         
     }
     return 0;

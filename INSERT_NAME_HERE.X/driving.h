@@ -209,7 +209,7 @@ void initializeLineFollowing(void){
 }
 
 char allQrdsWhite(void){
-    return (left_qrd_value < WHITE_THRESHOLD && center_qrd_value < WHITE_THRESHOLD && right_qrd_value < WHITE_THRESHOLD);
+    return (left_qrd_value < STRICT_WHITE_THRESHOLD && center_qrd_value < STRICT_WHITE_THRESHOLD && right_qrd_value < STRICT_WHITE_THRESHOLD);
 }
 
 char noQrdsBlack(){
@@ -222,6 +222,10 @@ char allQrdsBlack(void){
 
 char twoQrdsWhite(){
     return ((left_qrd_value < WHITE_THRESHOLD) + (center_qrd_value < WHITE_THRESHOLD) + (right_qrd_value < WHITE_THRESHOLD) >=2 );
+}
+
+char onLine(){
+    return (right_qrd_value > TURNING_BLACK_THRESHOLD && center_qrd_value < WHITE_THRESHOLD && left_qrd_value > TURNING_BLACK_THRESHOLD);
 }
 int getCorrectionFactor(void){
     //calculate signed error: a value between ... that describes how far from the line we are 
